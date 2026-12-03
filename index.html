@@ -296,15 +296,16 @@
     }
     if(lbSizes){
       if(data.sizes&&data.sizes.length){
-        lbSizes.innerHTML='<div class="lb-sizes-label">Velikost</div><div class="lb-sizes-btns"></div>';
+        lbSizes.innerHTML='<div class="lb-sizes-label">Velikost</div><div class="lb-sizes-btns"></div><div class="lb-size-status"></div>';
         var btnsWrap=lbSizes.querySelector('.lb-sizes-btns');
-        var firstAvail=true;
+        var statusEl=lbSizes.querySelector('.lb-size-status');
+        var firstSelected=true;
         data.sizes.forEach(function(sz){
           var btn=document.createElement('button');
           btn.className='lb-size-btn '+(sz.available?'sz-available':'sz-unavailable');
           btn.textContent=sz.label;
-          if(sz.available&&firstAvail){btn.classList.add('sz-selected');firstAvail=false;}
-          if(sz.available){btn.addEventListener('click',function(){btnsWrap.querySelectorAll('.lb-size-btn.sz-available').forEach(function(b){b.classList.remove('sz-selected');});btn.classList.add('sz-selected');buildMailto();});}
+          if(firstSelected){btn.classList.add('sz-selected');statusEl.textContent=sz.available?'Na skladě':'Předprodej – datum dodání bude upřesněno';firstSelected=false;}
+          btn.addEventListener('click',function(){btnsWrap.querySelectorAll('.lb-size-btn').forEach(function(b){b.classList.remove('sz-selected');});btn.classList.add('sz-selected');statusEl.textContent=sz.available?'Na skladě':'Předprodej – datum dodání bude upřesněno';buildMailto();});
           btnsWrap.appendChild(btn);
         });
         lbSizes.classList.add('visible');
