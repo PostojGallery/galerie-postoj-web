@@ -746,11 +746,15 @@
   }
 
   function activateByScroll(){
-    var scrollTop=window.scrollY;
-    var maxScroll=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
-    var prog=Math.max(0,Math.min(1,scrollTop/maxScroll));
-    var idx=Math.round(prog*(items.length-1));
-    scrollActiveId=items[idx].getAttribute('data-ai');
+    var anchor=window.innerHeight*0.4;
+    var best=null,bestDist=Infinity;
+    items.forEach(function(item){
+      var rect=item.getBoundingClientRect();
+      var midY=(rect.top+rect.bottom)/2;
+      var dist=Math.abs(midY-anchor);
+      if(dist<bestDist){bestDist=dist;best=item;}
+    });
+    if(best)scrollActiveId=best.getAttribute('data-ai');
   }
 
   window.addEventListener('scroll',function(){
