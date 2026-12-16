@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/images/favicon.png?v=8">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Umělci na prvním místě | galerie POSTOJ</title>
-<link rel="stylesheet" href="../style.css?v=20261216e">
+<link rel="stylesheet" href="../style.css?v=20261216i">
 <style>
 .artists-layout{display:grid;grid-template-columns:340px 1fr;align-items:start;margin-top:60px;}
 .artists-sidebar{position:sticky;top:60px;height:calc(100vh - 60px);border-right:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;}
@@ -682,6 +682,15 @@
       scrollTicking=false;
     });
   },{passive:true});
+  if(window.innerWidth<=768){
+    var initH=window.location.hash.slice(1);
+    if(initH&&document.getElementById(initH)){
+      lastActiveId=initH;
+      clickScrolling=true;
+      if(clickScrollTimer)clearTimeout(clickScrollTimer);
+      clickScrollTimer=setTimeout(function(){clickScrolling=false;},700);
+    }
+  }
 })();
 (function(){
   var lb=document.getElementById('lightbox'),lc=document.getElementById('lightbox-close');
