@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/images/favicon.png?v=8">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Exhibitions that move society | galerie POSTOJ</title>
-<link rel="stylesheet" href="../../style.css?v=20261216b">
+<link rel="stylesheet" href="../../style.css?v=20261216f">
 <style>
 .exh-layout{display:grid;grid-template-columns:340px 1fr;align-items:start;margin-top:60px;}
 .exh-sidebar{position:sticky;top:60px;height:calc(100vh - 60px);border-right:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;}
@@ -98,13 +98,15 @@
   .exh-sidebar{position:fixed;top:60px;left:0;right:0;height:auto;flex-direction:row;overflow-x:auto;overflow-y:visible;border-right:none;border-bottom:1px solid rgba(255,255,255,0.08);scrollbar-width:none;z-index:90;background:#0a0a0a;box-shadow:inset -60px 0 30px -10px #0a0a0a;}
   .exh-sidebar::-webkit-scrollbar{display:none;}
   .exh-sidebar-hero{display:none;}
-  .exh-index-row{flex-shrink:0;padding:0.9rem 1.2rem;white-space:nowrap;align-items:baseline;}
+  .exh-index-row{flex-shrink:0;padding:0.9rem 1.2rem;white-space:nowrap;align-items:baseline;transition:background 0.15s;}
+  .exh-index-row:hover{padding-left:1.2rem;}
+  .exh-index-row.ei-active{background:rgba(255,255,255,0.06);padding-left:1.2rem;}
   .ei-title{margin-bottom:0;}
-  .exh-index-row.ei-active{background:rgba(255,255,255,0.06);}
   .ei-title{font-size:1.2rem;font-weight:700;}
   .ei-year,.ei-artist{display:none;}
-  .ei-num{display:inline-block;font-size:1.2rem;letter-spacing:0;color:#fff;width:auto;padding-top:0;}
-  .ei-title{color:#fff;}
+  .ei-num{display:inline-block;font-size:1.2rem;letter-spacing:0;color:#fff;width:auto;padding-top:0;flex-shrink:0;}
+  .ei-info{min-width:0;}
+  .ei-title{color:#fff;overflow:hidden;text-overflow:ellipsis;}
   .exh-content{padding-left:0;}
   .exh-current-section{padding:2rem 1.2rem 1.5rem;scroll-margin-top:130px;}
   .exh-archive-section{scroll-margin-top:130px;}
