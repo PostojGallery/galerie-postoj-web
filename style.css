@@ -1,6 +1,6 @@
 *{margin:0;padding:0;box-sizing:border-box;}
 body > nav,button,.btn,.btn-ghost,.nav-links,.footer-inner{user-select:none;-webkit-user-select:none;}
-html{background:#0a0a0a;overflow-x:clip;}
+html{background:#0a0a0a;overflow-x:clip;overflow-anchor:none;}
 body{background:#0a0a0a;color:#fff;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;overflow-x:clip;}
 #pg{position:fixed;inset:0;background:#0a0a0a;z-index:10000;animation:pg-out 0.3s ease 0.05s both;pointer-events:none;}
 @keyframes pg-out{from{opacity:1}to{opacity:0;}}
@@ -153,7 +153,6 @@ site-footer{display:block;border-top:1px solid rgba(255,255,255,0.08);}
   .ew-title{display:block;font-size:clamp(3rem,6vw,6rem);font-weight:700;letter-spacing:-0.045em;line-height:0.86;color:#fff;padding:0.1em 0.2em 0.22em 0;margin-bottom:-0.12em;}
   .ew-text-wrap{flex:1;min-height:0;}
   .ew-text-sticky{position:sticky;top:calc(var(--nav-h,72px) + var(--ybar-h,64px) + 1.5rem);}
-  .ew-text-sticky.ew-text-open{position:static;}
   .ew-colon{font-size:0;}
   .ew-sub{display:block;font-size:clamp(3rem,6vw,6rem);font-weight:700;letter-spacing:-0.045em;line-height:0.86;color:#fff;padding-bottom:0.5rem;}
   /* 1b. 4-column grid */
