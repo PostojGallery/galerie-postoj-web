@@ -9,6 +9,7 @@
 <title>Exhibitions that move society | galerie POSTOJ</title>
 <link rel="stylesheet" href="../../style.css?v=20261216f">
 <style>
+html{scrollbar-gutter:stable;}
 .exh-layout{display:grid;grid-template-columns:340px 1fr;align-items:start;margin-top:60px;}
 .exh-sidebar{position:sticky;top:60px;height:calc(100vh - 60px);border-right:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;}
 .exh-sidebar::-webkit-scrollbar{display:none;}
@@ -112,7 +113,7 @@
   .exh-archive-section{scroll-margin-top:130px;}
   .exh-cur-grid{grid-template-columns:1fr;gap:1.5rem;}
   .exh-cur-poster img{max-width:100%;margin:0 auto;}
-  .exh-photos-scroll{display:flex;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;touch-action:pan-x;gap:4px;scrollbar-width:none;overscroll-behavior-x:contain;}
+  .exh-photos-scroll{display:flex;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;gap:4px;scrollbar-width:none;overscroll-behavior-x:contain;}
   .exh-photos-scroll::-webkit-scrollbar{display:none;}
   .exh-photos-scroll .exh-photo{flex:0 0 80%;scroll-snap-align:start;}
   .exh-photos-scroll .exh-photo:last-child{display:block;}
