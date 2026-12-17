@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/images/favicon.png?v=8">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Artists first | galerie POSTOJ</title>
-<link rel="stylesheet" href="../../style.css?v=20261216h">
+<link rel="stylesheet" href="../../style.css?v=20261217c">
 <style>
 .artists-layout{display:grid;grid-template-columns:340px 1fr;align-items:start;margin-top:60px;}
 .artists-sidebar{position:sticky;top:60px;height:calc(100vh - 60px);border-right:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;}
@@ -19,7 +19,7 @@
 .artist-index-row:hover{background:rgba(255,255,255,0.03);padding-left:2.3rem;}
 .artist-index-row.ai-active{background:rgba(255,255,255,0.05);padding-left:2.3rem;}
 .artist-index-row.ai-active .ai-name{color:#fff;}
-.ai-num{font-size:0.65rem;letter-spacing:0.14em;color:rgba(255,255,255,0.2);flex-shrink:0;padding-top:0.2rem;width:1.5rem;}
+.ai-num{display:none;}
 .ai-info{flex:1;min-width:0;}
 .ai-name{font-size:1.1rem;font-weight:900;color:rgba(255,255,255,0.5);letter-spacing:-0.01em;}
 .ai-exh{font-size:1rem;color:rgba(255,255,255,0.22);margin-top:0.25rem;letter-spacing:0.04em;}
@@ -92,7 +92,7 @@
   .artists-sidebar::-webkit-scrollbar{display:none;}
   .sidebar-hero{display:none;}
   .artist-index-row{flex-shrink:0;padding:0.9rem 1.2rem;white-space:nowrap;align-items:baseline;}
-  .ai-num{font-size:1.2rem;color:#fff;width:auto;letter-spacing:0;padding-top:0;}
+  .ai-num{display:none;}
   .ai-name{font-size:1.2rem;font-weight:700;color:#fff;}
   .artist-index-row.ai-active{background:rgba(255,255,255,0.06);}
   .ai-exh{display:none;}
