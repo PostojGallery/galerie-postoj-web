@@ -831,11 +831,9 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
     if(!text)return;
     if(expanded){
       text.style.height='0';
-      col.classList.remove('ew-col-open');
       this.setAttribute('aria-expanded','false');
       this.textContent=this.dataset.open;
     } else {
-      col.classList.add('ew-col-open');
       text.style.height='auto';
       this.setAttribute('aria-expanded','true');
       this.textContent=this.dataset.close;
