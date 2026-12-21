@@ -828,15 +828,18 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
     var expanded=this.getAttribute('aria-expanded')==='true';
     var col=this.closest('.ew-col');
     var text=col.querySelector('.ew-expanded');
+    var sticky=col.querySelector('.ew-text-sticky');
     if(!text)return;
     if(expanded){
       text.style.height='0';
       this.setAttribute('aria-expanded','false');
       this.textContent=this.dataset.open;
+      if(sticky)sticky.classList.remove('ew-sticky-off');
     } else {
       text.style.height='auto';
       this.setAttribute('aria-expanded','true');
       this.textContent=this.dataset.close;
+      if(sticky)sticky.classList.add('ew-sticky-off');
     }
   });
 });
