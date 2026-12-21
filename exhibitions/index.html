@@ -831,10 +831,8 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
     var sticky=col.querySelector('.ew-text-sticky');
     if(!text)return;
     if(expanded){
-      var before=sticky?sticky.getBoundingClientRect().top:0;
+      sticky.style.marginTop='';
       sticky.classList.remove('ew-sticky-off');
-      var after=sticky?sticky.getBoundingClientRect().top:0;
-      window.scrollBy(0,after-before);
       text.style.height='0';
       this.setAttribute('aria-expanded','false');
       this.textContent=this.dataset.open;
@@ -842,7 +840,7 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
       var before=sticky?sticky.getBoundingClientRect().top:0;
       sticky.classList.add('ew-sticky-off');
       var after=sticky?sticky.getBoundingClientRect().top:0;
-      window.scrollBy(0,after-before);
+      if(sticky)sticky.style.marginTop=(before-after)+'px';
       text.style.height='auto';
       this.setAttribute('aria-expanded','true');
       this.textContent=this.dataset.close;
