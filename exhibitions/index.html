@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/images/favicon.png?v=8">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Výstavy které hýbou společností | galerie POSTOJ</title>
-<link rel="stylesheet" href="../style.css?v=20261216f">
+<link rel="stylesheet" href="../style.css?v=20261221a">
 <style>
 .exh-layout{display:grid;grid-template-columns:340px 1fr;align-items:start;margin-top:60px;}
 .exh-sidebar{position:sticky;top:60px;height:calc(100vh - 60px);border-right:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;}
@@ -76,6 +76,7 @@
 .exh-sticky-wrap > .exh-archive-title{display:none;}
 #exh-pod-prahem > .exh-archive-title{display:none;}
 @media(min-width:769px){
+  html{scroll-padding-top:calc(var(--nav-h,72px) + var(--ybar-h,64px) + 1.5rem);}
   .exh-layout{display:block;margin-top:0;height:auto;overflow:visible;}
   .exh-sidebar{display:none;}
   .exh-content{height:auto;overflow:visible;padding-left:0;}
@@ -828,23 +829,10 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
     var expanded=this.getAttribute('aria-expanded')==='true';
     var col=this.closest('.ew-col');
     var text=col.querySelector('.ew-expanded');
-    var sticky=col.querySelector('.ew-text-sticky');
     if(!text)return;
-    if(expanded){
-      sticky.style.marginTop='';
-      sticky.classList.remove('ew-sticky-off');
-      text.style.height='0';
-      this.setAttribute('aria-expanded','false');
-      this.textContent=this.dataset.open;
-    } else {
-      var before=sticky?sticky.getBoundingClientRect().top:0;
-      sticky.classList.add('ew-sticky-off');
-      var after=sticky?sticky.getBoundingClientRect().top:0;
-      if(sticky)sticky.style.marginTop=(before-after)+'px';
-      text.style.height='auto';
-      this.setAttribute('aria-expanded','true');
-      this.textContent=this.dataset.close;
-    }
+    text.style.height=expanded?'0':'auto';
+    this.setAttribute('aria-expanded',expanded?'false':'true');
+    this.textContent=expanded?this.dataset.open:this.dataset.close;
   });
 });
 (function(){
