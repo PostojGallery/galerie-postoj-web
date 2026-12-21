@@ -153,11 +153,6 @@ site-footer{display:block;border-top:1px solid rgba(255,255,255,0.08);}
   .ew-title{display:block;font-size:clamp(2rem,5vw,5rem);font-weight:700;letter-spacing:-0.045em;line-height:0.9;color:#fff;padding:0.1em 0.2em 0.2em 0;margin-bottom:0;}
   .ew-colon{font-size:0;}
   .ew-sub{display:block;font-size:clamp(3rem,6vw,6rem);font-weight:700;letter-spacing:-0.045em;line-height:0.86;color:#fff;padding-bottom:0.5rem;}
-  /* Text wrap: sticky so short text stays visible while scrolling past the poster.
-     Bounded by .ew-col (= poster height), so it stops at the poster bottom.
-     Disabled via .ew-expanded-long when expanded text is taller than the poster. */
-  .ew-text-wrap{position:sticky;top:calc(var(--nav-h,72px) + var(--ybar-h,64px) + 1.5rem);}
-  .ew-col.ew-expanded-long .ew-text-wrap{position:static;}
   /* 1b. 4-column grid: poster left (self-start), text col stretches to row height */
   .ew-row{display:grid;grid-template-columns:repeat(4,1fr);align-items:stretch;margin-top:1.5rem;}
   .ew-poster{display:flex;align-items:flex-start;align-self:start;}
