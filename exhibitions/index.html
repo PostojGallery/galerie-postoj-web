@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/images/favicon.png?v=8">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Výstavy které hýbou společností | galerie POSTOJ</title>
-<link rel="stylesheet" href="../style.css?v=20261221c">
+<link rel="stylesheet" href="../style.css?v=20261221d">
 <style>
 .exh-layout{display:grid;grid-template-columns:340px 1fr;align-items:start;margin-top:60px;}
 .exh-sidebar{position:sticky;top:60px;height:calc(100vh - 60px);border-right:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;}
@@ -825,7 +825,18 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
     var col=this.closest('.ew-col');
     var text=col.querySelector('.ew-expanded');
     if(!text)return;
-    if(expanded){text.hidden=true;}else{text.hidden=false;}
+    if(expanded){
+      col.classList.remove('ew-expanded-long');
+      text.hidden=true;
+    } else {
+      text.hidden=false;
+      // If expanded content makes col taller than poster, disable sticky so
+      // expanded text doesn't scroll behind the stuck short text
+      var poster=col.closest('.ew-row').querySelector('.ew-poster');
+      if(poster&&col.getBoundingClientRect().height>poster.getBoundingClientRect().height){
+        col.classList.add('ew-expanded-long');
+      }
+    }
     this.setAttribute('aria-expanded',expanded?'false':'true');
     this.textContent=expanded?this.dataset.open:this.dataset.close;
   });
