@@ -844,6 +844,7 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
     var col=this.closest('.ew-col');
     var text=col.querySelector('.ew-expanded');
     if(!text)return;
+    var sy=window.scrollY;
     if(expanded){
       text.hidden=true;
       var row=col.closest('.ew-row');
@@ -867,6 +868,7 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
         }
       }
     }
+    window.scrollTo({top:sy,behavior:'instant'});
     this.setAttribute('aria-expanded',expanded?'false':'true');
     this.textContent=expanded?this.dataset.open:this.dataset.close;
   });
