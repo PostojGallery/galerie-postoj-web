@@ -861,7 +861,7 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
           var twH=tw.getBoundingClientRect().height;
           var actsRect=acts.getBoundingClientRect();
           var gap=actsRect.top-taRect.bottom;
-          var needed=Math.ceil(-taRect.top+130+twH+gap+actsRect.height);
+          var needed=Math.ceil(Math.max(0,-taRect.top+130)+twH+gap+actsRect.height);
           var cur=parseFloat(col.style.minHeight)||0;
           if(needed>cur)col.style.minHeight=needed+'px';
         }
