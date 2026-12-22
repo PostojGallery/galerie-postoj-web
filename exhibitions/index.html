@@ -858,7 +858,7 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
         var acts=col.querySelector('.ew-actions');
         if(tw&&ta&&acts){
           var taRect=ta.getBoundingClientRect();
-          var twH=tw.getBoundingClientRect().height;
+          var twH=Math.max(tw.scrollHeight,tw.getBoundingClientRect().height);
           var actsRect=acts.getBoundingClientRect();
           var gap=actsRect.top-taRect.bottom;
           var needed=Math.ceil(Math.max(0,-taRect.top+130)+twH+gap+actsRect.height);
