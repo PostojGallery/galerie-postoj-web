@@ -846,13 +846,16 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
     if(!text)return;
     if(expanded){
       text.hidden=true;
-      var row=col.closest('.ew-row');
-      var posterEl=row?row.querySelector('.ew-poster'):null;
-      var img=posterEl?posterEl.querySelector('img'):null;
-      if(img&&posterEl){var iw=parseFloat(img.getAttribute('width'))||0,ih=parseFloat(img.getAttribute('height'))||0;if(iw&&ih)col.style.minHeight=Math.round(posterEl.getBoundingClientRect().width*(ih/iw))+'px';}
     }else{
-      col.style.minHeight='';
       text.hidden=false;
+      if(window.innerWidth>768){
+        var tw=col.querySelector('.ew-text-wrap');
+        if(tw){
+          var top=tw.getBoundingClientRect().top;
+          var stickyTop=130;
+          if(top<stickyTop){window.scrollBy(0,top-stickyTop);}
+        }
+      }
     }
     this.setAttribute('aria-expanded',expanded?'false':'true');
     this.textContent=expanded?this.dataset.open:this.dataset.close;
