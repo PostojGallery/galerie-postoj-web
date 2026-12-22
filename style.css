@@ -158,6 +158,8 @@ site-footer{display:block;border-top:1px solid rgba(255,255,255,0.08);}
   .ew-poster{display:flex;align-items:flex-start;align-self:start;}
   .ew-poster img{width:100%;height:auto;display:block;}
   .ew-col{grid-column:2/4;padding-left:2rem;display:flex;flex-direction:column;gap:1em;}
+  .ew-text-wrap{position:sticky;top:calc(var(--nav-h,60px) + var(--ybar-h,60px) + 10px);}
+  .ew-col:has(.ew-expanded:not([hidden])) .ew-text-wrap{position:static;}
   .ew-key{font-size:clamp(1.2rem,1.8vw,1.75rem);font-weight:400;line-height:1.3;color:#fff;}
   .ew-sig{font-size:clamp(1.2rem,1.8vw,1.75rem);font-weight:400;line-height:1.3;color:#fff;}
   .ew-artist{color:#fff;text-decoration:underline;text-underline-offset:0.15em;cursor:pointer;transition:opacity 0.2s;}
