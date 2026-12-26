@@ -849,13 +849,19 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
     if(!expanded){
       if(wrap&&sticky){
         var ow=wrap.offsetHeight,os=sticky.offsetHeight;
+        col.dataset.origMinH=col.style.minHeight;
         text.hidden=false;
         var ns=sticky.offsetHeight,inc=ns-os;
         wrap.style.minHeight=Math.max(ow+inc,ns)+'px';
+        var acts=col.querySelector('.ew-actions');
+        var actH=acts?acts.offsetHeight:0;
+        var needed=ns+actH+1;
+        if((parseFloat(col.style.minHeight)||0)<needed)col.style.minHeight=needed+'px';
       } else {text.hidden=false;}
     } else {
       text.hidden=true;
       if(wrap)wrap.style.minHeight='';
+      if(col.dataset.origMinH!==undefined)col.style.minHeight=col.dataset.origMinH;
     }
     this.setAttribute('aria-expanded',expanded?'false':'true');
     this.textContent=expanded?this.dataset.open:this.dataset.close;
