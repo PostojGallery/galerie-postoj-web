@@ -858,7 +858,7 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
         var ow=wrap.offsetHeight,os=sticky.offsetHeight;
         text.hidden=false;
         var ns=sticky.offsetHeight,inc=ns-os;
-        if(inc>0)wrap.style.minHeight=(ow+inc)+'px';
+        wrap.style.minHeight=Math.max(ow+inc,ns)+'px';
       } else {text.hidden=false;}
     } else {
       text.hidden=true;
