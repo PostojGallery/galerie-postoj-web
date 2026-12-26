@@ -853,21 +853,24 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
     var wrap=col.querySelector('.ew-text-wrap');
     var sticky=col.querySelector('.ew-text-sticky');
     if(!text)return;
+    var area=col.querySelector('.ew-text-area');
     if(!expanded){
       if(wrap&&sticky){
-        var ow=wrap.offsetHeight,os=sticky.offsetHeight;
+        var os=sticky.offsetHeight;
         col.dataset.origMinH=col.style.minHeight;
         text.hidden=false;
-        var ns=sticky.offsetHeight,inc=ns-os;
-        wrap.style.minHeight=Math.max(ow+inc,ns)+'px';
+        var ns=sticky.offsetHeight;
         var acts=col.querySelector('.ew-actions');
         var actH=acts?acts.offsetHeight:0;
         var needed=ns+actH+1;
         if((parseFloat(col.style.minHeight)||0)<needed)col.style.minHeight=needed+'px';
+        if(area)area.style.minHeight=(ns+1)+'px';
+        wrap.style.minHeight=(ns+1)+'px';
       } else {text.hidden=false;}
     } else {
       text.hidden=true;
       if(wrap)wrap.style.minHeight='';
+      if(area)area.style.minHeight='';
       if(col.dataset.origMinH!==undefined)col.style.minHeight=col.dataset.origMinH;
     }
     this.setAttribute('aria-expanded',expanded?'false':'true');
