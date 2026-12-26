@@ -847,8 +847,12 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
     var sticky=col.querySelector('.ew-text-sticky');
     if(!text)return;
     if(!expanded){
-      text.hidden=false;
-      if(wrap&&sticky){var sh=sticky.offsetHeight;if(sh>wrap.offsetHeight)wrap.style.minHeight=sh+'px';}
+      if(wrap&&sticky){
+        var ow=wrap.offsetHeight,os=sticky.offsetHeight;
+        text.hidden=false;
+        var ns=sticky.offsetHeight,inc=ns-os;
+        if(inc>0)wrap.style.minHeight=(ow+inc)+'px';
+      } else {text.hidden=false;}
     } else {
       text.hidden=true;
       if(wrap)wrap.style.minHeight='';
