@@ -868,15 +868,16 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
         var actH=acts?acts.offsetHeight:0;
         var stickyT=parseFloat(getComputedStyle(sticky).top)||120;
         var viewportH=window.innerHeight;
-        var stickyExpandedTop=Math.max(stickyT,viewportH-ns);
-        sticky.style.top=stickyExpandedTop+'px';
+        var stickyExpandedTop=stickyT;
+        if(stickyT+ns>viewportH)stickyExpandedTop=Math.max(0,viewportH-ns);
+        if(stickyExpandedTop!==stickyT)sticky.style.top=stickyExpandedTop+'px';
         var wrapVT=wrap.getBoundingClientRect().top;
         var requiredWrapH=Math.max(ns+1,Math.ceil(stickyExpandedTop+ns-wrapVT)+1);
         var colNeeded=requiredWrapH+actH+1;
         if((parseFloat(col.style.minHeight)||0)<colNeeded)col.style.minHeight=colNeeded+'px';
         if(area)area.style.minHeight=(requiredWrapH+1)+'px';
         wrap.style.minHeight=requiredWrapH+'px';
-        if(wrapVT>stickyExpandedTop)window.scrollBy(0,Math.round(wrapVT+ns-viewportH));
+        if(wrapVT>stickyExpandedTop){var bottomOffset=Math.round(wrapVT+ns-viewportH);if(bottomOffset>0)window.scrollBy(0,bottomOffset);}
         void wrap.offsetHeight;
         text.hidden=false;
       } else {text.hidden=false;}
