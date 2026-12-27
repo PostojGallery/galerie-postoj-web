@@ -856,16 +856,22 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
     var area=col.querySelector('.ew-text-area');
     if(!expanded){
       if(wrap&&sticky){
-        var os=sticky.offsetHeight;
         col.dataset.origMinH=col.style.minHeight;
-        text.hidden=false;
-        var ns=sticky.offsetHeight;
+        var clone=sticky.cloneNode(true);
+        clone.style.cssText='position:absolute;visibility:hidden;width:'+sticky.offsetWidth+'px;top:0;left:-9999px;pointer-events:none;';
+        var cloneExp=clone.querySelector('.ew-expanded');
+        if(cloneExp)cloneExp.removeAttribute('hidden');
+        document.body.appendChild(clone);
+        var ns=clone.offsetHeight;
+        document.body.removeChild(clone);
         var acts=col.querySelector('.ew-actions');
         var actH=acts?acts.offsetHeight:0;
         var needed=ns+actH+1;
         if((parseFloat(col.style.minHeight)||0)<needed)col.style.minHeight=needed+'px';
         if(area)area.style.minHeight=(ns+1)+'px';
         wrap.style.minHeight=(ns+1)+'px';
+        void wrap.offsetHeight;
+        text.hidden=false;
       } else {text.hidden=false;}
     } else {
       text.hidden=true;
