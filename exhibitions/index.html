@@ -866,10 +866,13 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
         document.body.removeChild(clone);
         var acts=col.querySelector('.ew-actions');
         var actH=acts?acts.offsetHeight:0;
-        var needed=ns+actH+1;
-        if((parseFloat(col.style.minHeight)||0)<needed)col.style.minHeight=needed+'px';
-        if(area)area.style.minHeight=(ns+1)+'px';
-        wrap.style.minHeight=(ns+1)+'px';
+        var stickyT=parseFloat(getComputedStyle(sticky).top)||120;
+        var wrapVT=wrap.getBoundingClientRect().top;
+        var requiredWrapH=Math.max(ns+1,Math.ceil(stickyT+ns-wrapVT)+1);
+        var colNeeded=requiredWrapH+actH+1;
+        if((parseFloat(col.style.minHeight)||0)<colNeeded)col.style.minHeight=colNeeded+'px';
+        if(area)area.style.minHeight=(requiredWrapH+1)+'px';
+        wrap.style.minHeight=requiredWrapH+'px';
         void wrap.offsetHeight;
         text.hidden=false;
       } else {text.hidden=false;}
