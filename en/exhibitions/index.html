@@ -144,17 +144,11 @@ html{scrollbar-gutter:stable;}
   #glb-close{font-size:1rem;letter-spacing:0;text-transform:none;}
 }
 /* Stop all animations and transitions on this page */
-.rv{opacity:1!important;transform:none!important;transition:none!important;}
-.exh-photo img{transition:none!important;transform:scale(var(--zoom,1))!important;}
+*:not(#pg){transition:none!important;animation:none!important;}
+.rv{opacity:1!important;transform:none!important;}
+.exh-photo img{transform:scale(var(--zoom,1))!important;}
 .exh-photo:hover img{transform:scale(var(--zoom,1))!important;filter:grayscale(10%)!important;}
-.exh-archive-poster img{transition:none!important;}
 .exh-archive-section:hover .exh-archive-poster img{filter:grayscale(20%)!important;}
-.ei-dot{animation:none!important;}
-.exh-live-tag::before{animation:none!important;}
-.exh-index-row{transition:none!important;}
-.ei-title,.ei-artist{transition:none!important;}
-.exh-cur-artist{transition:none!important;}
-.exh-expand-btn,.exh-more-btn,.exh-archive-artist a{transition:none!important;}
 </style>
 </head>
 <body><div id="pg"></div>
