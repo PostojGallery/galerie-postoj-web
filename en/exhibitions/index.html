@@ -850,35 +850,20 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
     var col=this.closest('.ew-col');
     var text=col.querySelector('.ew-expanded');
     var wrap=col.querySelector('.ew-text-wrap');
-    var sticky=col.querySelector('.ew-text-sticky');
-    if(!text)return;
     var area=col.querySelector('.ew-text-area');
+    if(!text)return;
     if(!expanded){
-      if(wrap&&sticky){
-        col.dataset.origMinH=col.style.minHeight;
-        var clone=sticky.cloneNode(true);
-        clone.style.cssText='position:absolute;visibility:hidden;width:'+sticky.offsetWidth+'px;top:0;left:-9999px;pointer-events:none;';
-        var cloneExp=clone.querySelector('.ew-expanded');
-        if(cloneExp)cloneExp.removeAttribute('hidden');
-        document.body.appendChild(clone);
-        var ns=clone.offsetHeight;
-        document.body.removeChild(clone);
-        var acts=col.querySelector('.ew-actions');
-        var actH=acts?acts.offsetHeight:0;
-        var stickyT=parseFloat(getComputedStyle(sticky).top)||120;
-        var wrapVT=wrap.getBoundingClientRect().top;
-        var requiredWrapH=Math.max(ns+1,Math.ceil(stickyT+ns-wrapVT)+1);
-        var colNeeded=requiredWrapH+actH+1;
-        if((parseFloat(col.style.minHeight)||0)<colNeeded)col.style.minHeight=colNeeded+'px';
-        if(area)area.style.minHeight=(requiredWrapH+1)+'px';
-        wrap.style.minHeight=requiredWrapH+'px';
-        void wrap.offsetHeight;
-        text.hidden=false;
-      } else {text.hidden=false;}
+      col.dataset.origMinH=col.style.minHeight;
+      col.style.minHeight='';
+      col.style.alignSelf='start';
+      if(area){area.dataset.origFlex=area.style.flex;area.style.flex='0 0 auto';}
+      if(wrap)wrap.style.minHeight='';
+      text.hidden=false;
     } else {
       text.hidden=true;
       if(wrap)wrap.style.minHeight='';
-      if(area)area.style.minHeight='';
+      if(area){area.style.flex=area.dataset.origFlex||'';}
+      col.style.alignSelf='';
       if(col.dataset.origMinH!==undefined)col.style.minHeight=col.dataset.origMinH;
     }
     this.setAttribute('aria-expanded',expanded?'false':'true');
