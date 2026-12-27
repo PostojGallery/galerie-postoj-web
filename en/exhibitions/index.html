@@ -144,7 +144,8 @@ html{scrollbar-gutter:stable;}
   #glb-close{font-size:1rem;letter-spacing:0;text-transform:none;}
 }
 /* Stop all animations and transitions on this page */
-*:not(#pg){transition:none!important;animation:none!important;}
+*{transition:none!important;animation:none!important;}
+#pg{opacity:0!important;pointer-events:none!important;}
 .rv{opacity:1!important;transform:none!important;}
 .exh-photo img{transform:scale(var(--zoom,1))!important;}
 .exh-photo:hover img{transform:scale(var(--zoom,1))!important;filter:grayscale(10%)!important;}
