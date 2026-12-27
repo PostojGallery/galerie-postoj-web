@@ -142,10 +142,11 @@
   .exh-full-text{font-size:1.2rem;line-height:1.5;color:#fff;}
   #glb-close{font-size:1rem;letter-spacing:0;text-transform:none;}
 }
-/* Stop all animations and transitions on this page */
-*{transition:none!important;animation:none!important;}
+/* Stop all animations, transitions, and sticky movement on this page */
+*,*::before,*::after{transition:none!important;animation:none!important;}
 #pg{opacity:0!important;pointer-events:none!important;}
 .rv{opacity:1!important;transform:none!important;}
+.ew-text-sticky{position:relative!important;top:0!important;}
 .exh-photo img{transform:scale(var(--zoom,1))!important;}
 .exh-photo:hover img{transform:scale(var(--zoom,1))!important;filter:grayscale(10%)!important;}
 .exh-archive-section:hover .exh-archive-poster img{filter:grayscale(20%)!important;}
