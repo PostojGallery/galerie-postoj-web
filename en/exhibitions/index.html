@@ -151,10 +151,7 @@ html{scrollbar-gutter:stable;}
 .exh-photo img{transform:scale(var(--zoom,1))!important;}
 .exh-photo:hover img{transform:scale(var(--zoom,1))!important;filter:grayscale(10%)!important;}
 .exh-archive-section:hover .exh-archive-poster img{filter:grayscale(20%)!important;}
-/* Flatten flex-fill on text wrappers so they don't create tall invisible boxes over ew-actions */
-.ew-text-area{flex:0 0 auto!important;}
-.ew-text-wrap{flex:0 0 auto!important;}
-/* Ensure ew-actions is always above the text stack */
+/* Ensure ew-actions is always above the text stack and receives pointer events */
 .ew-actions{position:relative!important;z-index:20!important;}
 /* Read more expand/collapse */
 .ew-col .ew-expanded{display:none!important;}
