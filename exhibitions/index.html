@@ -150,6 +150,9 @@
 .exh-photo img{transform:scale(var(--zoom,1))!important;}
 .exh-photo:hover img{transform:scale(var(--zoom,1))!important;filter:grayscale(10%)!important;}
 .exh-archive-section:hover .exh-archive-poster img{filter:grayscale(20%)!important;}
+/* Číst dál expand/collapse — class-based so it works regardless of hidden attribute */
+.ew-col .ew-expanded{display:none!important;}
+.ew-col.ew-read-open .ew-expanded{display:block!important;}
 </style>
 </head>
 <body><div id="pg"></div>
@@ -855,6 +858,7 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
   btn.addEventListener('click',function(){
     var expanded=this.getAttribute('aria-expanded')==='true';
     var col=this.closest('.ew-col');
+    if(!col)return;
     var text=col.querySelector('.ew-expanded');
     var wrap=col.querySelector('.ew-text-wrap');
     var area=col.querySelector('.ew-text-area');
@@ -865,9 +869,11 @@ document.querySelectorAll('.ew-read').forEach(function(btn){
       col.style.alignSelf='start';
       if(area){area.dataset.origFlex=area.style.flex;area.style.flex='0 0 auto';}
       if(wrap)wrap.style.minHeight='';
-      text.hidden=false;
+      text.removeAttribute('hidden');
+      col.classList.add('ew-read-open');
     } else {
-      text.hidden=true;
+      col.classList.remove('ew-read-open');
+      text.setAttribute('hidden','');
       if(wrap)wrap.style.minHeight='';
       if(area){area.style.flex=area.dataset.origFlex||'';}
       col.style.alignSelf='';
