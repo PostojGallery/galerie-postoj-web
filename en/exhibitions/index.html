@@ -94,9 +94,9 @@ html{scrollbar-gutter:stable;}
 }
 .exh-ctas-in-poster{display:none;}
 @media(max-width:768px){
-  .exh-ctas-in-poster{display:block;margin-top:0.8rem;}
-  .exh-ctas-in-poster .btn,.exh-ctas .btn{display:block;width:100%;text-align:center;padding:0.5em 0.7em;font-size:1.2rem;letter-spacing:0;text-transform:none;box-sizing:border-box;white-space:nowrap;}
-  .exh-ctas-in-text{display:none;}
+  .exh-ctas-in-poster{display:none;}
+  .exh-ctas .btn{display:block;width:100%;text-align:center;padding:0.5em 0.7em;font-size:1.2rem;letter-spacing:0;text-transform:none;box-sizing:border-box;white-space:nowrap;}
+  .exh-ctas-in-text{display:block;margin-top:0.8rem;}
   .exh-layout{display:block;margin-top:60px;}
   .exh-sidebar{position:fixed;top:60px;left:0;right:0;height:auto;flex-direction:row;overflow-x:auto;overflow-y:visible;border-right:none;border-bottom:1px solid rgba(255,255,255,0.08);scrollbar-width:none;z-index:90;background:#0a0a0a;box-shadow:inset -60px 0 30px -10px #0a0a0a;}
   .exh-sidebar::-webkit-scrollbar{display:none;}
@@ -120,7 +120,8 @@ html{scrollbar-gutter:stable;}
   .exh-photos-scroll .exh-photo{flex:0 0 80%;scroll-snap-align:start;}
   .exh-photos-scroll .exh-photo:last-child{display:block;}
   .exh-archive-section{padding:1.5rem 1.2rem;}
-  .exh-archive-grid{grid-template-columns:160px 1fr;gap:1.2rem;}
+  .exh-archive-grid{grid-template-columns:1fr;gap:1rem;}
+  .exh-archive-poster img{width:100%;height:auto;}
   .exh-archive-excerpt{display:block;-webkit-line-clamp:unset;overflow:visible;}
   .exh-more-btn{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding-bottom:0;white-space:nowrap;}
   .exh-archive-artist a{cursor:pointer;}
@@ -286,7 +287,7 @@ html{scrollbar-gutter:stable;}
           <div class="exh-month-range exh-b">19&nbsp;Aug – 4&nbsp;Nov&nbsp;2026</div>
           <button class="exh-about-btn" aria-expanded="false" data-open="About →" data-close="Close ↑">About →</button>
           <p class="exh-archive-excerpt">The exhibition is devoted to the cult of the household snake—serpentes protectores—one of Europe's oldest spiritual traditions, pulsing beneath our feet.</p>
-          <button class="exh-more-btn">Full exhibition text →</button>
+          <button class="exh-more-btn">Read more →</button>
           <div class="exh-full-text" style="max-width:none;">The cult did not arise from fear, but from profound respect—from a silent, ancient covenant between humans and nature. It was a sacred pact of reverence toward the creature who bore an imaginary crown as protector of the family hearth, guardian of property, and symbol of fertility. Past generations would reverently pour milk beneath the doorstep for it, honored its presence beneath the stove, and sought its shimmering shed skin in the foundations of their barns. The snake fulfilled a clear role there: through its tireless hunting of rodents, it protected granaries and harvests from ruin. The mythical creature was at once profoundly practical. The exhibition confronts tradition with popular culture, examining their perception, the subliminal inclination toward rituals, and asks: what happens when the sacred becomes hollow and consumable? Denis Baštugy's work transports this archetype into the present. It examines our relationship to symbols of protection, home, and care. Where does the household snake dwell today? Has it remained part of our home, or has it become merely a memory, object, or commodity?</div>
           <div class="exh-ctas exh-ctas-in-text"><a href="/en/collectors?artist=denis-bastuga" class="btn">For Sale →</a></div>
         </div>
@@ -335,7 +336,7 @@ html{scrollbar-gutter:stable;}
         <div class="exh-month-range exh-b">7&nbsp;Jan – 10&nbsp;Aug&nbsp;2026</div>
         <button class="exh-about-btn" aria-expanded="false" data-open="About →" data-close="Close ↑">About →</button>
         <p class="exh-archive-excerpt">"You're strong! Be strong! Work harder! Push through! Don't cry!" Phrases many of us have heard. The pressure to perform and suppress emotions.</p>
-        <button class="exh-more-btn">Full exhibition text →</button>
+        <button class="exh-more-btn">Read more →</button>
         <div class="exh-full-text" style="max-width:none;"><p>The exhibition opens up the topic of mental health. In an environment saturated with information and the pressure to succeed, admitting exhaustion or pain can be hard. It's not about comparing pain. It's about realising that talking about it is okay.</p></div>
         <div class="exh-ctas exh-ctas-in-text"><a href="/en/collectors?artist=martin-jachym" class="btn">For Sale →</a></div>
       </div>
@@ -377,7 +378,7 @@ html{scrollbar-gutter:stable;}
         <div class="exh-month-range exh-b">5&nbsp;Nov&nbsp;2025 – 7&nbsp;Jan&nbsp;2026</div>
         <button class="exh-about-btn" aria-expanded="false" data-open="About →" data-close="Close ↑">About →</button>
         <p class="exh-archive-excerpt">We're everywhere and nowhere at once — but we're always reading. Václav Podestát and Ondřej Syřiště looked at the ever-present flood of visual content shaping the contemporary urban landscape and the way we perceive it.</p>
-        <button class="exh-more-btn">Full exhibition text →</button>
+        <button class="exh-more-btn">Read more →</button>
         <div class="exh-full-text" style="max-width:none;">
           <p>The installation created directly for the space of the former currency exchange in the metro vestibule tracked the constant stream of stimuli that, through offered content, distances us from directly experiencing public space. The artists examined the processes of advertising and information referencing — a world where attention is treated as a commodity in the hands of a relentless door-to-door salesman.</p>
         </div>
@@ -429,7 +430,7 @@ html{scrollbar-gutter:stable;}
         <div class="exh-month-range exh-b">1&nbsp;Aug – 24&nbsp;Oct&nbsp;2025</div>
         <button class="exh-about-btn" aria-expanded="false" data-open="About →" data-close="Close ↑">About →</button>
         <p class="exh-archive-excerpt">Artist Anna Banytiuk was forced to leave her native Kharkiv because of the war. Journeys into the Unknown was born from the need to process that experience — leaving her country, her home, and those closest to her.</p>
-        <button class="exh-more-btn">Full exhibition text →</button>
+        <button class="exh-more-btn">Read more →</button>
         <div class="exh-full-text" style="max-width:none;">
           <p>The works don't focus on the escape itself, but on ordinary everyday situations and personal memories that she began to perceive differently after leaving Ukraine. The exhibition shows how ordinary moments gain new meaning when everything around you changes — and how personal memory, through the experience of forced departure, becomes a powerful artistic subject.</p>
           <p>Glory to Ukraine!</p>
@@ -479,7 +480,7 @@ html{scrollbar-gutter:stable;}
         <div class="exh-month-range exh-b">11&nbsp;Mar – 30&nbsp;Jun&nbsp;2025</div>
         <button class="exh-about-btn" aria-expanded="false" data-open="About →" data-close="Close ↑">About →</button>
         <p class="exh-archive-excerpt">Jitka Petrášová's exhibition at galerie POSTOJ, titled Už ani muk (Not a Word), presented a previously unseen series of acrylic paintings on canvas, alongside experimental works on paper created using a demanding layered mixed technique inspired by her longstanding experience with textiles.</p>
-        <button class="exh-more-btn">Full exhibition text →</button>
+        <button class="exh-more-btn">Read more →</button>
         <div class="exh-full-text" style="max-width:none;">
           <p>Thematically the exhibition was dedicated to portraiture, whether more realistic or stylised. The human face is ubiquitous in the metro, and the artist is unmistakably fascinated by observing it. How much does a face reveal about us? Is what we see merely a reflection of what we want to see?</p>
           <p>And do we even want to see anything at all, let alone listen? The exhibition "Už ani muk" may simply be a reflection of today's divided society.</p>
@@ -528,7 +529,7 @@ html{scrollbar-gutter:stable;}
         <div class="exh-month-range exh-b">27&nbsp;Feb – 15&nbsp;May&nbsp;2024</div>
         <button class="exh-about-btn" aria-expanded="false" data-open="About →" data-close="Close ↑">About →</button>
         <p class="exh-archive-excerpt">Lucie Pouchová's exhibition touched on one of the most intimate human themes — the bond between humans and animals, and the question of loneliness. The exhibition takes its name from a cat called Murčik, who became the starting point for the entire cycle of paintings.</p>
-        <button class="exh-more-btn">Full exhibition text →</button>
+        <button class="exh-more-btn">Read more →</button>
         <div class="exh-full-text" style="max-width:none;">
           <p>Pouchová is not only an artist but also a social worker. It was her experiences from that work that led her to the subject of pets as the only fully meaningful relationship in some people's lives. The canvases therefore showed not just animals but also their owners — figures with conspicuously closed eyes, immersed in their inner worlds, giving the exhibition a personal and intimate dimension.</p>
           <p>Alongside these portraits, Pouchová also explored the phenomenon of animal styling — the deliberate accentuation of human traits in dogs and cats, which makes their owners feel greater emotional closeness and more easily identify with them.</p>
@@ -577,7 +578,7 @@ html{scrollbar-gutter:stable;}
         <div class="exh-month-range exh-b">21&nbsp;Sep – 21&nbsp;Nov&nbsp;2023</div>
         <button class="exh-about-btn" aria-expanded="false" data-open="About →" data-close="Close ↑">About →</button>
         <p class="exh-archive-excerpt">Illustrator Patrik Antczak's exhibition transformed the metro vestibule at Náměstí Republiky into a place of unexpected encounter. In the middle of the morning rush, hundreds of bleary-eyed commuters, and the anonymous flow of people, Patrik posed a simple but urgent question: How are you?</p>
-        <button class="exh-more-btn">Full exhibition text →</button>
+        <button class="exh-more-btn">Read more →</button>
         <div class="exh-full-text" style="max-width:none;">
           <p>A phrase we normally use as conversational filler, he seized deliberately and with full seriousness. He created a unique set of emoticons for visitors to help them express how they were feeling at that moment. Each person could receive a sticker matching the emotion that best described them right then. The results of this live poll were subsequently presented at the opening, revealing how commuters in that space and time were truly feeling.</p>
           <p>The exhibition was part of the supporting programme of the tenth edition of the LUSTR illustration festival.</p>
@@ -626,7 +627,7 @@ html{scrollbar-gutter:stable;}
         <div class="exh-month-range exh-b">1&nbsp;Jun – 30&nbsp;Jul&nbsp;2023</div>
         <button class="exh-about-btn" aria-expanded="false" data-open="About →" data-close="Close ↑">About →</button>
         <p class="exh-archive-excerpt">Anina Menger's exhibition brought a piece of the Middle East directly to Prague. Works created from scraps of fabric found in the streets of Tel Aviv or pebbles from a local beach presented tangible fragments of Israeli landscape and culture.</p>
-        <button class="exh-more-btn">Full exhibition text →</button>
+        <button class="exh-more-btn">Read more →</button>
         <div class="exh-full-text" style="max-width:none;">
           <p>Tel Aviv fascinated Anina with its contrasts — a modern city of glass and concrete intertwined with the winding lanes of the ancient port of Jaffa. The diversity of the local people, religions, and everyday bustle was reflected in her work, which encompasses painting, drawing, lithography, and sewing.</p>
           <p>On show at galerie POSTOJ were large-format canvases created in the summer of 2022, a sewn image of a man in a garden, a plaster hanging sculpture bearing attributes of sunny Tel Aviv, and a representative of the Holidays That Didn't Happen series from 2020. A painting of the Hassan Bek Mosque recalled the transformations of the urban landscape, where modern development has gradually replaced the original Muslim quarter.</p>
@@ -675,7 +676,7 @@ html{scrollbar-gutter:stable;}
         <div class="exh-month-range exh-b">27&nbsp;Mar – 7&nbsp;May&nbsp;2023</div>
         <button class="exh-about-btn" aria-expanded="false" data-open="About →" data-close="Close ↑">About →</button>
         <p class="exh-archive-excerpt">Dřeváky a medový klobouk (Clogs and a Honey Hat) was the title of an exhibition joining two artists, Helena Ticháčková and Adéla Valchařová. Both addressed the experience of journeying in their work.</p>
-        <button class="exh-more-btn">Full exhibition text →</button>
+        <button class="exh-more-btn">Read more →</button>
         <div class="exh-full-text" style="max-width:none;">
           <p>Their work reflected the experience of travel as something that shapes, exhausts, and inspires in equal measure — walking through pleasant places and through painful ones, searching for shelter and a roof over your head. The exhibition's title was a metaphor for the journey itself, which is physically demanding and sometimes painful, yet dreamy in thought and determined to reach its destination despite all hardships. Clogs — heavy, firmly rooted to the ground. A honey hat — light, dreamy, aimed somewhere up in the clouds. It was in this tension between weight and longing that the whole exhibition unfolded.</p>
         </div>
@@ -844,7 +845,7 @@ document.querySelectorAll('.exh-expand-btn,.exh-more-btn').forEach(function(btn)
   var orig=btn.textContent;
   btn.addEventListener('click',function(){
     var t=btn.nextElementSibling,o=t.classList.toggle('open');
-    btn.textContent=o?'Less ↑':orig;
+    btn.textContent=o?'Close ↑':orig;
   });
 });
 document.querySelectorAll('.ew-read').forEach(function(btn){
